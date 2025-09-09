@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBX CloudConnect - Gestão de Clientes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud"></i>
+                    <h1>DBX CloudConnect</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="theme-toggle">
+                        <button id="theme-toggle" class="theme-btn" aria-label="Alternar tema">
+                            <i class="fas fa-sun" id="theme-icon"></i>
+                        </button>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span id="total-clients">0</span>
+                            <span>Clientes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Section -->
+            <section class="form-section">
+                <div class="form-container">
+                    <h2><i class="fas fa-user-plus"></i> Cadastrar Novo Cliente</h2>
+                    <form id="client-form" class="client-form">
+                        <div class="form-group">
+                            <label for="nome">
+                                <i class="fas fa-user"></i>
+                                Nome Completo
+                            </label>
+                            <input type="text" id="nome" name="nome" required>
+                            <div class="error-message" id="nome-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                E-mail
+                            </label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message" id="email-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone">
+                                <i class="fas fa-phone"></i>
+                                Telefone
+                            </label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                            <div class="error-message" id="telefone-error"></div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-save"></i>
+                            <span>Cadastrar Cliente</span>
+                            <div class="loading-spinner"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Clients List Section -->
+            <section class="clients-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Lista de Clientes</h2>
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Buscar clientes...">
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state">
+                    <div class="loading-spinner-large"></div>
+                    <p>Carregando clientes...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error-state" class="error-state">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Ops! Algo deu errado</h3>
+                    <p id="error-message">Não foi possível carregar os clientes.</p>
+                    <button id="retry-btn" class="retry-btn">
+                        <i class="fas fa-redo"></i>
+                        Tentar Novamente
+                    </button>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <h3>Nenhum cliente cadastrado</h3>
+                    <p>Cadastre seu primeiro cliente usando o formulário acima!</p>
+                </div>
+
+                <!-- Clients Grid -->
+                <div id="clients-grid" class="clients-grid"></div>
+            </section>
+        </main>
+
+        <!-- Success Toast -->
+        <div id="success-toast" class="toast success-toast">
+            <i class="fas fa-check-circle"></i>
+            <span>Cliente cadastrado com sucesso!</span>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="error-toast" class="toast error-toast">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Erro ao cadastrar cliente!</span>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-trash"></i> Confirmar Exclusão</h3>
+                    <button class="close-modal" id="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Tem certeza que deseja excluir o cliente <strong id="client-name"></strong>?</p>
+                    <p class="warning-text">Esta ação não pode ser desfeita.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="cancel-delete">Cancelar</button>
+                    <button class="btn-delete" id="confirm-delete">
+                        <i class="fas fa-trash"></i>
+                        Excluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
